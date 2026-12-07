@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDashboard",
+    "displayName": "BicycleDasboard",
+    "description": "BicycleDasboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "96a1a1b1-d3a6-a645-4664-a56e17785c21"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "74c17b8a-2213-46a7-93ed-dd5972e291cc",
+      "title": "New Tile",
+      "hideTitle": true,
+      "visualType": "column",
+      "pageId": "dea93b6f-9b9d-45b0-9473-970526a337d8",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "52ce0fd9-080b-472f-b0a8-6a2ef09ba8e7"
+      },
+      "visualOptions": {
+        "xColumn": "BikepointID",
+        "multipleYAxes": {
+          "additional": [],
+          "showMultiplePanels": false,
+          "base": {
+            "horizontalLines": [],
+            "yAxisScale": "linear",
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "columns": [],
+            "label": "",
+            "id": "-1"
+          }
+        },
+        "yColumns": [
+          "No_Bikes"
+        ],
+        "seriesColumns": null,
+        "anomalyColumns": null,
+        "map__longitudeColumn": "BikepointID",
+        "map__latitudeColumn": "No_Bikes",
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "19e19627-b4cb-4bd4-b6ca-f3bf5f85acf4",
+      "title": "Chelsea Bikes",
+      "visualType": "table",
+      "pageId": "dea93b6f-9b9d-45b0-9473-970526a337d8",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 12,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "5693523f-40e6-459f-9c20-cc4016856784"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    },
+    {
+      "id": "cd30198d-9c56-4b29-8136-88472a1dd78f",
+      "title": "Bike Location Map",
+      "visualType": "map",
+      "pageId": "dea93b6f-9b9d-45b0-9473-970526a337d8",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 21,
+        "height": 9
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "49007acc-be5c-42cc-9ff2-d702686ba27e"
+      },
+      "visualOptions": {
+        "map__latitudeColumn": "Latitude",
+        "map__longitudeColumn": "Longitude",
+        "map__labelColumn": "BikepointID",
+        "map__sizeColumn": null,
+        "map__sizeDisabled": true,
+        "map__geoType": "numeric",
+        "map__geoPointColumn": null
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "114c5634-c990-485d-ac8a-8e2537972bf8",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "497b60e7-f99b-4b0c-8f7d-4750f71797f3",
+      "kind": "kusto-trident",
+      "name": "eh_bicycle_rentals",
+      "clusterUri": "",
+      "databaseArtifactId": "bb1e9f65-7034-4cfc-9775-22ce8e90a1ee",
+      "database": "8e90a1ee-22ce-9775-4cfc-7034bb1e9f65",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "dea93b6f-9b9d-45b0-9473-970526a337d8"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "497b60e7-f99b-4b0c-8f7d-4750f71797f3"
+      },
+      "text": "AggregateDate\n| sort by BikepointID\n| render columnchart with (ycolumns=No_Bikes,xcolumn=BikepointID )",
+      "id": "52ce0fd9-080b-472f-b0a8-6a2ef09ba8e7",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "497b60e7-f99b-4b0c-8f7d-4750f71797f3"
+      },
+      "text": "biclycle\r\n| where Neighbourhood ==\"Chelsea\"",
+      "id": "5693523f-40e6-459f-9c20-cc4016856784",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "497b60e7-f99b-4b0c-8f7d-4750f71797f3"
+      },
+      "text": "biclycle\r\n| where current_time > ago(1h)",
+      "id": "49007acc-be5c-42cc-9ff2-d702686ba27e",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

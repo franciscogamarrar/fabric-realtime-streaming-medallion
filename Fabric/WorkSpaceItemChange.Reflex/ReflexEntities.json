@@ -1,0 +1,153 @@
+[
+  {
+    "uniqueIdentifier": "330f6f15-5a5d-47da-a1d6-ac86a987d603",
+    "payload": {
+      "name": "Real_Time_intelligence",
+      "description": "Container Description",
+      "type": "rthSubscriptions"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "5cf5e7d8-7009-4835-b4fe-4289f730bbf0",
+    "payload": {
+      "name": "Real_Time_intelligence event",
+      "connection": {
+        "scope": "Workspace",
+        "tenantId": "9667f925-48be-408e-8cd5-cf9e0ba9538d",
+        "workspaceId": "5cd15ac0-ce5c-4ca2-a8ed-99dfceb9eb10",
+        "eventGroupType": "Microsoft.Fabric.WorkspaceEvents"
+      },
+      "filterSettings": {
+        "eventTypes": [
+          {
+            "name": "Microsoft.Fabric.ItemCreateSucceeded"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemCreateFailed"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemUpdateSucceeded"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemUpdateFailed"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemDeleteSucceeded"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemDeleteFailed"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemSoftDeleteSucceeded"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemSoftDeleteFailed"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemRecoverSucceeded"
+          },
+          {
+            "name": "Microsoft.Fabric.ItemRecoverFailed"
+          }
+        ],
+        "filters": []
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "330f6f15-5a5d-47da-a1d6-ac86a987d603"
+      }
+    },
+    "type": "realTimeHubSource-v1"
+  },
+  {
+    "uniqueIdentifier": "f5ec7597-6d46-4d89-b31d-fae9831751c3",
+    "payload": {
+      "name": "Real_Time_intelligence event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "330f6f15-5a5d-47da-a1d6-ac86a987d603"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"7d602d2d-4415-4c66-b399-6f1d31afb001\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"5cf5e7d8-7009-4835-b4fe-4289f730bbf0\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "bc8cc59e-d19f-4a75-bfe5-4b6e856575bb",
+    "payload": {
+      "name": "Activator",
+      "parentContainer": {
+        "targetUniqueIdentifier": "330f6f15-5a5d-47da-a1d6-ac86a987d603"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"b6d5be33-70fc-48ce-96fd-48ab5207737a\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"f5ec7597-6d46-4d89-b31d-fae9831751c3\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"a05957eb-7cee-4647-b30f-9a8a6aff045c\",\"rows\":[{\"name\":\"OnEveryValue\",\"kind\":\"OnEveryValue\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"2674e325-f4f2-4dd0-9fb5-4bedfdc592a1\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"franciscogamarrar@franciscogamarrargmail.onmicrosoft.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition has been met\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "df166184-dd2a-428c-aa0d-d9f4647709e9",
+    "payload": {
+      "name": "es_biclycle_rentals",
+      "description": "Container Description",
+      "type": "eventstreams"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "89977bf0-820e-54d1-b092-ad3b609d50b1",
+    "payload": {
+      "name": "es_biclycle_rentals-stream event",
+      "metadata": {
+        "eventstreamArtifactId": "9ae84943-fee3-4b82-b04f-b7d66442e3eb",
+        "eventTypes": [
+          {
+            "name": "es_biclycle_rentals"
+          }
+        ]
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "df166184-dd2a-428c-aa0d-d9f4647709e9"
+      }
+    },
+    "type": "eventstreamSource-v1"
+  },
+  {
+    "uniqueIdentifier": "206a221f-c841-4815-9668-b7ca6cadef4d",
+    "payload": {
+      "name": "es_biclycle_rentals-stream event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "df166184-dd2a-428c-aa0d-d9f4647709e9"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"fd16d461-019a-4ad1-9062-128808e3794f\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"89977bf0-820e-54d1-b092-ad3b609d50b1\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "375bd96f-cd40-4014-a941-6b02fa77aed8",
+    "payload": {
+      "name": "NoBikesActivator",
+      "parentContainer": {
+        "targetUniqueIdentifier": "df166184-dd2a-428c-aa0d-d9f4647709e9"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"6e55c5cc-5b1f-43f4-b90e-bc6f30b516ba\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"206a221f-c841-4815-9668-b7ca6cadef4d\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"4a36b206-9422-4f65-856d-710067b00824\",\"rows\":[{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"No_Bikes\"}]},{\"name\":\"NumberBecomes\",\"kind\":\"NumberBecomes\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"BecomesLessThan\"},{\"name\":\"value\",\"type\":\"number\",\"value\":5.0}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"1e3edc32-3f47-4c00-b2a0-d0bc9a462577\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"franciscogamarrar@franciscogamarrargmail.onmicrosoft.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition has been met\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

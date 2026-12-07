@@ -1,0 +1,77 @@
+table 'Kusto Query Result'
+	lineageTag: e15f8b79-dd58-4bad-95c1-078eeb5db0f7
+
+	column BikepointID
+		dataType: string
+		lineageTag: 72a26afd-a095-410f-a63e-303c2b3266d5
+		summarizeBy: none
+		sourceColumn: BikepointID
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50f85443-6eee-4720-9617-45b1f847a2a2
+		summarizeBy: none
+		sourceColumn: current_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column No_Bikes
+		dataType: int64
+		formatString: 0
+		lineageTag: 442f2ecb-7f17-4152-9b4a-fae29809d6ac
+		summarizeBy: sum
+		sourceColumn: No_Bikes
+
+		annotation SummarizationSetBy = Automatic
+
+	column No_Empty_Docks
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a5d600d-21fd-4fc1-a688-1ad66ae197c3
+		summarizeBy: sum
+		sourceColumn: No_Empty_Docks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Neighbourhood
+		dataType: string
+		lineageTag: 89c67cb2-32e7-4261-b10f-a1cb06c2ee30
+		summarizeBy: none
+		sourceColumn: Neighbourhood
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lat
+		dataType: double
+		lineageTag: 8ada1846-58d5-465c-b90d-28a4cd13589c
+		summarizeBy: sum
+		sourceColumn: Lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lon
+		dataType: double
+		lineageTag: ded60d8d-1600-4992-b35d-277b376181e7
+		summarizeBy: sum
+		sourceColumn: Lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Kusto Query Result' = m
+		mode: directQuery
+		source =
+				let
+				Source = AzureDataExplorer.Contents("https://trd-m09cvsq3mt3yq3rmty.z6.kusto.fabric.microsoft.com", "bb1e9f65-7034-4cfc-9775-22ce8e90a1ee", "biclycle
+				| summarize arg_max(current_time, No_Bikes, No_Empty_Docks, Neighbourhood, Lat=todouble(Latitude), Lon=todouble(Longitude)) by BikepointID", [])
+				in
+				Source
+
+	annotation PBI_ResultType = Table
+

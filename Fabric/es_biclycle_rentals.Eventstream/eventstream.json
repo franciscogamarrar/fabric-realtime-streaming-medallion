@@ -62,6 +62,26 @@
   ],
   "destinations": [
     {
+      "id": "89977bf0-820e-54d1-b092-ad3b609d50b1",
+      "name": "LKLrzAaBnssx2c85F5l6FG-a4e237d1-b8f1-493e-93fa-b26886d0acdc",
+      "type": "Activator",
+      "properties": {
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "86d0acdc-b268-93fa-493e-b8f1a4e237d1",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_biclycle_rentals-stream"
+        }
+      ]
+    },
+    {
       "id": "e666b702-8862-4f53-bea3-966a3e7aae64",
       "name": "BicycleDestination",
       "type": "Eventhouse",

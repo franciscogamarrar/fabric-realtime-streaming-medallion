@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Bicycle Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e78c261-aa55-ae3a-45ea-69f0692b2959"
+  }
+}
