@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "eh_bicycle_rentals",
+    "description": "eh_bicycle_rentals"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cfc80bfa-4fda-8963-4529-ef0a384c1d0e"
+  }
+}
