@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "es_biclycle_rentals"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6442e3eb-b7d6-b04f-4b82-fee39ae84943"
+  }
+}
