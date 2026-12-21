@@ -1,0 +1,41 @@
+services:
+  auth:
+    expiryInMinutes: 60
+    password:
+      enabled: false
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    allowedRedirectUris:
+    - http://localhost:5173
+    - http://localhost:5175
+    - http://127.0.0.1:5175
+    - http://localhost:5174
+    - http://127.0.0.1:5174
+    - https://glad-wood-7d1f7cb1dc-brazilsouth.webapp.fabricapps.net
+    enabled: true
+  data:
+    dialect: ''
+    allowIntrospection: false
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    indexDocument: index.html
+    anonymousAccess: false
+    embedded:
+      only: false
+    enabled: true
+  functions:
+    enabled: false
+connectors:
+  smartdevice:
+    connector: fabric-semanticmodel
+    version: 1
+    operations:
+    - name: executeQuery
+    auth:
+      type: delegated
+    config:
+      workspaceId: 0989e84d-4c4c-41e6-9818-98a2b98f0d0a
+      itemId: 0bd571ca-46e8-448c-b235-3ef86ff89b8d

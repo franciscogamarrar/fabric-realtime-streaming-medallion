@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "smart-device"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9d02fe6e-b266-a18c-40c3-2849b1632b4e"
+  }
+}
